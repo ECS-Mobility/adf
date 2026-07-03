@@ -1,0 +1,7 @@
+id_Solicitud,FechasSolicitud,TipoFormacion,AreaFormacion,NombreCurso,EntidadPonente,FechaInicio,FechaFin,Horas,Lugar,Coste,DptoSolicitante,id_ResponsableDpto,Observaciones,Estado,FechaAprobRRHH,FechaAprobDireccion,id_AprobadorRRHH,id_AprobadorDireccion,FechaAprobResponsable,PendienteEnviar,PendienteAprobar,FechaRealizacion
+5,06/25/26 00:00:00,,Financiero,[anonimizado],[anonimizado],,,0,[anonimizado],520,[anonimizado],"CASTELLANOS CANELLAS, GRISELDA",,Enviada,,,0,0,,0,0,
+6,06/26/26 00:00:00,,Transformación Digital/Desarrollo de software con IA Generativa,[anonimizado],[anonimizado],,,0,[anonimizado],0,[anonimizado],"GRAU ROLDAN, CANDELAS",,Enviada,,,0,0,,0,0,
+3,06/08/26 00:00:00,MEJORA DEL DESEMPEÑO,PERSONAL TALLER,[anonimizado],[anonimizado],06/16/26 00:00:00,06/16/26 00:00:00,4,[anonimizado],0,[anonimizado],1144,,Enviada,06/08/26 00:00:00,,1144,0,,0,0,
+1,01/19/26 00:00:00,Mejora desempeño,Transformación Digital,[anonimizado],[anonimizado],01/22/26 00:00:00,01/22/26 00:00:00,1,[anonimizado],0,[anonimizado],"PAREJO BERNAL, TERESITA",,Enviada,,,0,0,,0,0,
+2,06/03/26 00:00:00,MEJORA DESEMPEÑO,ING/RRHH/MTO/Compras,[anonimizado],[anonimizado],02/13/26 00:00:00,02/13/26 00:00:00,1,[anonimizado],0,[anonimizado],"TORRALBA REAL, PRUDENCIO",,Enviada,,06/08/26 16:30:09,0,0,,0,0,
+4,04/25/26 00:00:00,MEJORA DEL DESEMPEÑO,GERENCIA-COMPRAS-COMERCIAL,[anonimizado],[anonimizado],,,0,[anonimizado],0,[anonimizado],0,,Enviada,,,0,0,,0,0,

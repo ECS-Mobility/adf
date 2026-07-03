@@ -1,0 +1,1 @@
+SELECT AdF.id_AdF,AdF.id_RH,MT.ApellidosNombre,Funciones.id_Func,Funciones.NombreFuncion,AdF.FcInicio,HTeoricasFuncion.SumaDeHTeor,Now()-[FcInicio],AdF.id_Encargado,AdF.FcFin FROM [AdF],[MT],[Funciones],[HTeoricasFuncion] WHERE (((AdF.id_Encargado)=Formularios!F_AdFactivos!cbo_SeleccionEncargado.Texto) And ((AdF.FcFin) Is Null)) ORDER BY AdF.FcInicio

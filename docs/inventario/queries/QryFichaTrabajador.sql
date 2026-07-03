@@ -1,0 +1,1 @@
+SELECT AdF.id_AdF,AdF.FcInicio,AdF.FcFin,AdF.Apto,MT.id_RH,MT.ApellidosNombre,MT.Area,MT.Nivel,Funciones.NombreFuncion,r.TotalHoras,r.MaxConocimiento,r.MediaConocimiento,r.MaxRendimiento,r.MediaRendimiento,r.UltimaObservacion,DateDiff('d',AdF.FcInicio,Nz(AdF.FcFin,Date())) FROM [AdF],[MT],[Funciones],[QryResumenAdF] ORDER BY MT.ApellidosNombre

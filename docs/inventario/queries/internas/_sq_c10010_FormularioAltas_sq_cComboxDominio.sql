@@ -1,0 +1,1 @@
+SELECT ConsultaInstructores.id_RH,ConsultaInstructores.Rol,ConsultaInstructores.ApellidosNombre FROM [ConsultaInstructores] 

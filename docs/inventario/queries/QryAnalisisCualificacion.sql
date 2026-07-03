@@ -1,0 +1,1 @@
+SELECT h.Periodo,m.Area,f.NombreFuncion,Round(Avg(h.Conocimiento),1),Round(Avg(h.Rendimiento),1),Sum(IIf(h.Conocimiento=1,1,0)),Sum(IIf(h.Conocimiento=2,1,0)),Sum(IIf(h.Conocimiento=3,1,0)),Sum(IIf(h.Conocimiento=4,1,0)),Sum(IIf(h.Rendimiento=1,1,0)),Sum(IIf(h.Rendimiento=2,1,0)),Sum(IIf(h.Rendimiento=3,1,0)) FROM [HorasCursoSemana],[Funciones],[MT] ORDER BY h.Periodo

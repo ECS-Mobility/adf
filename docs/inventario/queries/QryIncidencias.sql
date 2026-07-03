@@ -1,0 +1,1 @@
+SELECT h.Periodo,m.ApellidosNombre,m.Area,f.NombreFuncion,h.HRealizadas,h.OBSERVACIONES FROM [HorasCursoSemana],[MT],[Funciones] WHERE h.HRealizadas = 0 ORDER BY IIf(f.id_Func=24,1,IIf(f.id_Func=30,2,IIf(f.id_Func=6,3,4)))

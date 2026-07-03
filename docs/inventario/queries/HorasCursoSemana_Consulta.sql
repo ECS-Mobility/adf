@@ -1,0 +1,1 @@
+SELECT HorasCursoSemana.[Periodo],HorasCursoSemana.[id_RH],HorasCursoSemana.[id_AdF],HorasCursoSemana.[id_Func],HorasCursoSemana.[FUNCION],HorasCursoSemana.[HRealizadas],HorasCursoSemana.[AREA],HorasCursoSemana.[APTO],HorasCursoSemana.[EFICACIA],HorasCursoSemana.[OBSERVACIONES] FROM [HorasCursoSemana] 

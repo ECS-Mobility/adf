@@ -1,0 +1,1 @@
+SELECT tblSolicitudPersonal.id_Linea,tblSolicitudPersonal.id_Solicitud,tblSolicitudPersonal.id_RH,MT.ApellidosNombre,MT.Area,tblSolicitudPersonal.Asistio,tblSolicitudPersonal.Observaciones FROM [tblSolicitudPersonal],[MT] WHERE tblSolicitudPersonal.id_Solicitud = [id_Solicitud_Param] ORDER BY MT.ApellidosNombre

@@ -1,0 +1,1 @@
+SELECT AdF.id_AdF,AdF.FcInicio,AdF.id_Encargado,MT.ApellidosNombre,AdF.id_Instructor,AdF.id_Func,Funciones.NombreFuncion,AdF.FcFin,AdF.id_RH,MT_1.ApellidosNombre,AdF.Apto,AdF.Eficacia,AdF.observaciones,AdF.FcExamen,AdF.FcFinAdF FROM [AdF],[MT],[Funciones],[MT] WHERE (('1'='1')) AND ((AdF.id_Encargado) = 36) ORDER BY AdF.id_Func

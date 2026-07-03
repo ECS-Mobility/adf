@@ -1,0 +1,16 @@
+# Datos reales — NUNCA se comitean
+data/raw/
+*.accdb
+
+# Secretos
+.env
+
+# Python
+__pycache__/
+
+# Node
+node_modules/
+
+# Entornos virtuales Python
+.venv/
+venv/

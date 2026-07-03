@@ -1,0 +1,1 @@
+SELECT h.id_AdF,SUM(h.HRealizadas),MAX(h.Conocimiento),AVG(h.Conocimiento),MAX(h.Rendimiento),AVG(h.Rendimiento),MAX(IIf(h.OBSERVACIONES Is Not Null And h.OBSERVACIONES<>'',h.OBSERVACIONES,Null)) FROM [HorasCursoSemana] 

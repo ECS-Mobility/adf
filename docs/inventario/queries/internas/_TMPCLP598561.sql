@@ -1,0 +1,1 @@
+SELECT AdF.id_AdF,AdF.FcInicio,AdF.id_Encargado,AdF.id_Instructor,AdF.id_Func,AdF.FcFin,AdF.id_RH,AdF.Apto,AdF.Eficacia,AdF.observaciones,AdF.FcExamen,AdF.FcFinAdF FROM [AdF] WHERE ((('1')='1')) ORDER BY AdF.FcExamen
