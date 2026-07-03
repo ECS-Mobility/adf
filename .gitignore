@@ -8,8 +8,11 @@ data/raw/
 # Python
 __pycache__/
 
-# Node
+# Node / frontend build
 node_modules/
+frontend/dist/
+.vite/
+*.log
 
 # Entornos virtuales Python
 .venv/

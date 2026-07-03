@@ -1,0 +1,36 @@
+{
+	admin off
+}
+
+# Bloque común: sirve la SPA y proxya la API.
+(adiestra_site) {
+	encode gzip zstd
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+	log
+}
+
+# HTTP en 8080 (80 ocupado en la VM). URL de acceso en LAN.
+# Fase 1: HTTP plano es aceptable porque aún no circula ningún dato real
+# (invariante: sin datos reales hasta OIDC en fase 3). El paso a TLS con
+# certificado válido se hace abajo cuando exista FQDN en el DNS interno.
+:8080 {
+	import adiestra_site
+}
+
+# --- Producción con FQDN real y certificado válido (activar en fase 3) ---
+# Cuando Erik cree el registro en el DNS interno y aporte credenciales del proveedor,
+# descomentar y sustituir el FQDN y el módulo DNS-01. NO inventar dominios.
+#
+# adf.ecsmobility.example {
+# 	tls {
+# 		dns <proveedor_dns> {env.DNS_API_TOKEN}
+# 	}
+# 	import adiestra_site
+# }

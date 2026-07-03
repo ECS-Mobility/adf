@@ -1,0 +1,71 @@
+# Stack autocontenido de Adiestra. Un único ingress (Caddy) publica puertos.
+# Levantar:  GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --build
+# Ver docs/deploy/ACCESO.md para la URL y operación.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: adiestra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-adiestra}
+      POSTGRES_DB: adiestra
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U adiestra -d adiestra"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    # SIN puertos publicados: la BD solo es accesible en la red interna del stack.
+
+  api:
+    build:
+      context: ./backend
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://adiestra:${POSTGRES_PASSWORD:-adiestra}@db:5432/adiestra
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    volumes:
+      - web_dist:/srv/web
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /srv/web/index.html"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_started
+    ports:
+      # 80/443 están ocupados en la VM por otro stack; usamos 8080 (HTTP).
+      # El paso a TLS/443 se hará en fase 3 con FQDN y certificado real.
+      - "8080:8080"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - web_dist:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  web_dist:
+  caddy_data:
+  caddy_config:
